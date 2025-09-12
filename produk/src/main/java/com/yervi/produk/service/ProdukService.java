@@ -1,0 +1,34 @@
+package com.yervi.produk.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+
+import com.yervi.produk.model.Produk;
+import com.yervi.produk.repository.ProdukRepository;
+import org.springframework.web.client.RestTemplate;
+
+@Service
+public class ProdukService {
+    @Autowired
+    private ProdukRepository produkRepository;
+
+    @Autowired
+    private RestTemplate restTemplate;
+
+    public List<Produk> getAllProduks() {
+        return produkRepository.findAll();
+    }
+    public Produk getProdukById(Long id) {
+        return produkRepository.findById(id).orElse(null);
+    }
+    public Produk createProduk(Produk produk) {
+        return produkRepository.save(produk);
+    }
+    public void deleteProduk(Long id) {
+        produkRepository.deleteById(id);
+    }
+}
+
